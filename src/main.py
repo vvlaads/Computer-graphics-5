@@ -429,7 +429,15 @@ def check_lights(observer, light1, light2, sphere_center, radius_m):
     return True, ""
 
 
-def calculate():
+def convert_in_xz(vector):
+    return vector[0], vector[2], vector[1]
+
+
+def convert_in_yz(vector):
+    return vector[2], vector[1], vector[0]
+
+
+def calculate(type):
     """Основной метод расчета"""
     global root, img, lm
 
@@ -516,12 +524,24 @@ def calculate():
     # === Подготовка данных ===
     # координаты наблюдателя и центры сфер
     observer = (0.0, 0.0, float(observer_z) * MM_TO_M)
+
     sphere1_center = (float(center1_x) * MM_TO_M, float(center1_y) * MM_TO_M, float(center1_z) * MM_TO_M)
     sphere2_center = (float(center2_x) * MM_TO_M, float(center2_y) * MM_TO_M, float(center2_z) * MM_TO_M)
 
     # источники
     light1 = (float(source_x1) * MM_TO_M, float(source_y1) * MM_TO_M, float(source_z1) * MM_TO_M)
     light2 = (float(source_x2) * MM_TO_M, float(source_y2) * MM_TO_M, float(source_z2) * MM_TO_M)
+
+    if type == "xz":
+        sphere1_center = convert_in_xz(sphere1_center)
+        sphere2_center = convert_in_xz(sphere2_center)
+        light1 = convert_in_xz(light1)
+        light2 = convert_in_xz(light2)
+    elif type == "yz":
+        sphere1_center = convert_in_yz(sphere1_center)
+        sphere2_center = convert_in_yz(sphere2_center)
+        light1 = convert_in_yz(light1)
+        light2 = convert_in_yz(light2)
 
     # радиусы в м
     radius1_m = radius1 * MM_TO_M
@@ -589,7 +609,7 @@ def calculate():
             intersection2 = intersection_with_sphere(observer, ray_dir, sphere2_center, radius2_m)
 
             def calc_color(intersection, sphere_center, sphere_color, other_sphere, other_radius):
-                """Вычисляет цвет в точке пересечения с правильной моделью Блинн-Фонга"""
+                """Вычисляет цвет в точке пересечения с моделью Блинн-Фонга"""
                 if intersection is None:
                     return [0.0, 0.0, 0.0]
 
@@ -630,11 +650,8 @@ def calculate():
                         cos_alpha = max(0.0, vec_dot(n, h))
                         specular = ks * (cos_alpha ** shininess)
 
-                        # Затухание света с расстоянием (1/distance²)
-                        attenuation = 1.0 / (distance_to_light ** 2)
-
                         # Общая освещенность от этого источника
-                        illumination = intensity * attenuation * (diffuse + specular)
+                        illumination = intensity * (diffuse + specular)
 
                         # Добавляем вклад этого источника света с учетом его цвета
                         for channel in range(3):
@@ -1070,11 +1087,19 @@ button_sep = ttk.Separator(root, orient=tk.HORIZONTAL)
 button_sep.grid(row=lm.next_row(), column=3, columnspan=2, sticky="ew", pady=10)
 
 # Кнопка для вычислений
-button = tk.Button(root, text="Рассчитать", command=lambda: calculate(), width=15, height=2)
+button = tk.Button(root, text="Рассчитать", command=lambda: calculate("xy"), width=15, height=2)
 button.grid(row=lm.next_row(), column=3, padx=10, pady=5)
 
 # Кнопка для сохранения
 button = tk.Button(root, text="Сохранить", command=lambda: save(), width=15, height=2)
+button.grid(row=lm.get_row(), column=4, padx=10, pady=5)
+
+# Кнопка для xz
+button = tk.Button(root, text="XZ", command=lambda: calculate("xz"), width=15, height=2)
+button.grid(row=lm.next_row(), column=3, padx=10, pady=5)
+
+# Кнопка для yz
+button = tk.Button(root, text="YZ", command=lambda: calculate("yz"), width=15, height=2)
 button.grid(row=lm.get_row(), column=4, padx=10, pady=5)
 
 sphere_visible_error = tk.Label(root, text="")
