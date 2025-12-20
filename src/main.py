@@ -735,8 +735,8 @@ def insert_default_values():
     entry_z1.insert(0, "500")
 
     entry_x2.insert(0, "400")
-    entry_y2.insert(0, "400")
-    entry_z2.insert(0, "500")
+    entry_y2.insert(0, "0")
+    entry_z2.insert(0, "100")
 
     entry_intensity1.insert(0, "500")
     entry_intensity2.insert(0, "400")
@@ -748,8 +748,8 @@ def insert_default_values():
     entry_z_center1.insert(0, "100")
 
     entry_x_center2.insert(0, "100")
-    entry_y_center2.insert(0, "100")
-    entry_z_center2.insert(0, "300")
+    entry_y_center2.insert(0, "150")
+    entry_z_center2.insert(0, "200")
 
     entry_radius1.insert(0, "100")
     entry_radius2.insert(0, "80")
@@ -759,20 +759,20 @@ def insert_default_values():
     entry_shininess.insert(0, "100")
 
     entry_source1_red.insert(0, "1")
-    entry_source1_green.insert(0, "1")
-    entry_source1_blue.insert(0, "1")
+    entry_source1_green.insert(0, "0.2")
+    entry_source1_blue.insert(0, "0.3")
 
-    entry_source2_red.insert(0, "1")
+    entry_source2_red.insert(0, "0.4")
     entry_source2_green.insert(0, "1")
-    entry_source2_blue.insert(0, "1")
+    entry_source2_blue.insert(0, "0.3")
 
-    entry_sphere1_red.insert(0, "1")
-    entry_sphere1_green.insert(0, "1")
+    entry_sphere1_red.insert(0, "0.4")
+    entry_sphere1_green.insert(0, "0.6")
     entry_sphere1_blue.insert(0, "1")
 
-    entry_sphere2_red.insert(0, "1")
-    entry_sphere2_green.insert(0, "1")
-    entry_sphere2_blue.insert(0, "1")
+    entry_sphere2_red.insert(0, "0.8")
+    entry_sphere2_green.insert(0, "0.2")
+    entry_sphere2_blue.insert(0, "0.1")
 
 
 # Создаем основное окно
