@@ -1095,11 +1095,11 @@ button = tk.Button(root, text="Сохранить", command=lambda: save(), widt
 button.grid(row=lm.get_row(), column=4, padx=10, pady=5)
 
 # Кнопка для xz
-button = tk.Button(root, text="XZ", command=lambda: calculate("xz"), width=15, height=2)
+button = tk.Button(root, text="Спереди (XZ)", command=lambda: calculate("xz"), width=15, height=2)
 button.grid(row=lm.next_row(), column=3, padx=10, pady=5)
 
 # Кнопка для yz
-button = tk.Button(root, text="YZ", command=lambda: calculate("yz"), width=15, height=2)
+button = tk.Button(root, text="Сбоку (YZ)", command=lambda: calculate("yz"), width=15, height=2)
 button.grid(row=lm.get_row(), column=4, padx=10, pady=5)
 
 sphere_visible_error = tk.Label(root, text="")
