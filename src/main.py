@@ -752,10 +752,10 @@ def insert_default_values():
     entry_z1.insert(0, "500")
 
     entry_x2.insert(0, "400")
-    entry_y2.insert(0, "0")
-    entry_z2.insert(0, "100")
+    entry_y2.insert(0, "300")
+    entry_z2.insert(0, "300")
 
-    entry_intensity1.insert(0, "500")
+    entry_intensity1.insert(0, "600")
     entry_intensity2.insert(0, "400")
 
     entry_observer.insert(0, "1000")
@@ -779,9 +779,9 @@ def insert_default_values():
     entry_source1_green.insert(0, "0.2")
     entry_source1_blue.insert(0, "0.3")
 
-    entry_source2_red.insert(0, "0.4")
+    entry_source2_red.insert(0, "1")
     entry_source2_green.insert(0, "1")
-    entry_source2_blue.insert(0, "0.3")
+    entry_source2_blue.insert(0, "1")
 
     entry_sphere1_red.insert(0, "0.4")
     entry_sphere1_green.insert(0, "0.6")
